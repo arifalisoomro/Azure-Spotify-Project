@@ -1,0 +1,16 @@
+{
+	"name": "df-arifspotifyproject",
+	"properties": {
+		"trustModeClaimForMi": {
+			"value": "Disabled",
+			"editable": true,
+			"isExplicitlySet": false
+		}
+	},
+	"location": "eastus",
+	"identity": {
+		"type": "SystemAssigned",
+		"principalId": "d487bebc-8833-4afb-90e7-7dbc0e8563a6",
+		"tenantId": "e041515e-0ca8-4221-be18-e6782f84b559"
+	}
+}
