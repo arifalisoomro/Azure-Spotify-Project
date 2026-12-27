@@ -27,8 +27,13 @@
 						}
 					},
 					"dataset": {
-						"referenceName": "Json",
-						"type": "DatasetReference"
+						"referenceName": "Json1",
+						"type": "DatasetReference",
+						"parameters": {
+							"container": "bronze",
+							"folder": "cdc",
+							"file": "cdc.json"
+						}
 					}
 				}
 			}
