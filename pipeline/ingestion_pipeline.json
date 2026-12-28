@@ -67,7 +67,7 @@
 					"source": {
 						"type": "AzureSqlSource",
 						"sqlReaderQuery": {
-							"value": "Select\n    *\nfrom\n@{pipeline().parameters.schema}.@{pipeline().parameters.table}\nwhere \n@{pipeline().parameters.cdc_last} > \n'@{\n    if(\n        empty(pipeline().parameters.from_date),\n        activity('last_cdc').output.value[0].cdc ,\n        pipeline().parameters.from_date\n    )\n  }'\n\n\n\n\n\n'@{activity('last_cdc').output.value[0].cdc}'",
+							"value": "@concat(\n    'SELECT * FROM ',\n    pipeline().parameters.schema, '.', pipeline().parameters.table,\n    ' WHERE ',\n    pipeline().parameters.cdc_last, ' > ''',\n    replace(\n        if(\n            empty(pipeline().parameters.from_date),\n            string(activity('last_cdc').output.value[0].cdc),\n            string(pipeline().parameters.from_date)\n        ),\n        'T',\n        ' '\n    ),\n    ''''\n)",
 							"type": "Expression"
 						},
 						"queryTimeout": "02:00:00",
